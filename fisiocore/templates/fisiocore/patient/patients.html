@@ -22,7 +22,7 @@
             </div>
         </div>
     </div>
-    <table class="table">
+    <table class="table" id="patientTable">
         <thead>
             <tr>
                 <th>{% translate "First name" %}</th>
@@ -35,6 +35,18 @@
                 <th>{% translate "Phone" %}</th>
                 <th class="is-hidden-mobile">{% translate "Email" %}</th>
                 <th>{% translate "Active" %}</th>
+            </tr>
+            <tr>
+                <th><input class="input" type="text" name="first_name-filter" /></th>
+                <th><input class="input" type="text" name="last_name-filter" /></th>
+                <th class="is-hidden-mobile"></th>
+                <th class="is-hidden-mobile"></th>
+                <th class="is-hidden-mobile"></th>
+                <th></th>
+                <th class="is-hidden-mobile"></th>
+                <th></th>
+                <th class="is-hidden-mobile"></th>
+                <th></th>
             </tr>
         </thead>
         <tbody>
@@ -64,3 +76,48 @@
     </table>
 
 {% endblock %}
+
+
+{% block js %}
+{{ block.super }}
+
+
+document.querySelector("input[name='first_name-filter']").addEventListener('input', filterTable);
+document.querySelector("input[name='last_name-filter']").addEventListener('input', filterTable);
+
+function filterTable(){ 
+    console.log("hi");  
+    const firstNameFilter = document.querySelector("input[name='first_name-filter']");
+    const lastNameFilter = document.querySelector("input[name='last_name-filter']");
+    const rows = document.querySelectorAll("#patientTable tbody tr");
+    rows.forEach(row => {
+        if(row.cells[0].textContent.includes(firstNameFilter.value) && row.cells[1].textContent.includes(lastNameFilter.value)){
+            row.classList.remove("is-hidden");
+        }else{
+            row.classList.add("is-hidden");
+        }
+    });
+}
+
+{% endblock %}
+<!--
+
+function filterTable(tableId, columnIndex, value) {
+    const rows = document.querySelectorAll(`#${tableId} tbody tr`);
+
+    rows.forEach(row => {
+        row.style.display =
+            row.cells[columnIndex].textContent.trim() === value
+                ? ""
+                : "none";
+    });
+}
+
+// Show only rows where column 2 contains "Active"
+filterTable("myTable", 1, "Active");
+
+const rows = document.querySelectorAll("#patientTable tbody tr");
+    rows.forEach(row => {
+        console.log(row.cells[1].textContent);
+    });
+-->
