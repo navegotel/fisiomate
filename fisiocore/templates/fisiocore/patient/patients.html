@@ -85,13 +85,15 @@
 document.querySelector("input[name='first_name-filter']").addEventListener('input', filterTable);
 document.querySelector("input[name='last_name-filter']").addEventListener('input', filterTable);
 
-function filterTable(){ 
-    console.log("hi");  
+function filterTable(){   
     const firstNameFilter = document.querySelector("input[name='first_name-filter']");
     const lastNameFilter = document.querySelector("input[name='last_name-filter']");
     const rows = document.querySelectorAll("#patientTable tbody tr");
+    const includesCaseInsensitive = (str, searchString) => new RegExp(searchString, 'i').test(str);
     rows.forEach(row => {
-        if(row.cells[0].textContent.includes(firstNameFilter.value) && row.cells[1].textContent.includes(lastNameFilter.value)){
+        console.log(row.cells[0].textContent);
+        console.log(includesCaseInsensitive(row.cells[0].textContent, firstNameFilter.value));
+        if(includesCaseInsensitive(row.cells[0].textContent, firstNameFilter.value) && includesCaseInsensitive(row.cells[1].textContent, lastNameFilter.value)){
             row.classList.remove("is-hidden");
         }else{
             row.classList.add("is-hidden");
@@ -99,25 +101,5 @@ function filterTable(){
     });
 }
 
+
 {% endblock %}
-<!--
-
-function filterTable(tableId, columnIndex, value) {
-    const rows = document.querySelectorAll(`#${tableId} tbody tr`);
-
-    rows.forEach(row => {
-        row.style.display =
-            row.cells[columnIndex].textContent.trim() === value
-                ? ""
-                : "none";
-    });
-}
-
-// Show only rows where column 2 contains "Active"
-filterTable("myTable", 1, "Active");
-
-const rows = document.querySelectorAll("#patientTable tbody tr");
-    rows.forEach(row => {
-        console.log(row.cells[1].textContent);
-    });
--->
