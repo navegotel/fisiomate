@@ -4,6 +4,7 @@ from django.shortcuts import render, redirect
 from django.urls import reverse
 from django.http import Http404
 from django.core.exceptions import PermissionDenied
+from datetime import date
 from ..models import Patient
 from ..forms import PatientForm
 from ..menu import MAIN_MENU_ITEMS
@@ -28,7 +29,8 @@ def view_patient(request, patient_id):
     context = {
         'title': _('Patient'),
         'main_menu_items': MAIN_MENU_ITEMS,
-        'patient': patient
+        'patient': patient,
+        'patient_age': int(((date.today() - patient.date_of_birth).days)/365)
     }
     return render(request, 'fisiocore/patient/patient.html', context)
 

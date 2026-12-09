@@ -35,17 +35,17 @@ def view_consent_document(request, consent_id):
 
 
 @login_required
-def edit_consent_document(request, document_id):
+def edit_consent_document(request, consent_id):
     if request.method == "POST":
-        consent_document = InformedConsentDocument.objects.get(pk=document_id)
+        consent_document = InformedConsentDocument.objects.get(pk=consent_id)
         form = InformedConsentDocumentForm(request.POST, instance=consent_document)
         if form.is_valid():
             form.save()
-        return redirect(reverse('fisiocore:view_consent_document', args=[document_id]))
+        return redirect(reverse('fisiocore:view_consent_document', args=[consent_id]))
     try:
-        consent_document = InformedConsentDocument.objects.get(pk=document_id)
+        consent_document = InformedConsentDocument.objects.get(pk=consent_id)
     except InformedConsentDocument.DoesNotExist:
-        raise Http404(_("There is no informe consent document with Id {0}").format(document_id))
+        raise Http404(_("There is no informe consent document with Id {0}").format(consent_id))
     form = InformedConsentDocumentForm(instance=consent_document)
     rendered_form = form.render('fisiocore/informed_consent/informed_consent_form.html')
     context = {
@@ -58,8 +58,8 @@ def edit_consent_document(request, document_id):
 
 
 @login_required
-def delete_consent_document(request, document_id):
-    consent_document = InformedConsentDocument.objects.get(pk=document_id)
+def delete_consent_document(request, consent_id):
+    consent_document = InformedConsentDocument.objects.get(pk=consent_id)
     if request.method == "POST":
         if request.POST.get('confirm') is not None:
             consent_document.delete()
@@ -98,9 +98,9 @@ def add_consent_document(request):
     return render(request, 'add.html', context)
     
 
-def print_consent_document(request, patient_id, document_id):
+def print_consent_document(request, patient_id, consent_id):
     patient = Patient.objects.get(pk=patient_id)
-    doc = InformedConsentDocument.objects.get(pk=document_id)
+    doc = InformedConsentDocument.objects.get(pk=consent_id)
     context= {
         'date': datetime.date.today(),
         'patient': patient,
