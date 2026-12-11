@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+
+{% block main %}
+
+<table class="table" id="patientTable">
+    <thead>
+        <tr>
+            <th>{% translate "First name" %}</th>
+            <th>{% translate "Last name" %}</th>
+        </tr>
+        <tr>
+            <th><input class="input" type="text" name="first_name-filter" /></th>
+            <th><input class="input" type="text" name="last_name-filter" /></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for patient in patients %}
+        <tr>
+            <td><a href="{% url 'fisiocore:add_session' %}?patient={{patient.id}}&date={{date}}">{{patient.first_name}}</a></td>
+            <td><a href="">{{patient.last_name}}</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+
+{% block js %}
+{{ block.super }}
+
+
+document.querySelector("input[name='first_name-filter']").addEventListener('input', filterTable);
+document.querySelector("input[name='last_name-filter']").addEventListener('input', filterTable);
+
+function filterTable(){   
+    const firstNameFilter = document.querySelector("input[name='first_name-filter']");
+    const lastNameFilter = document.querySelector("input[name='last_name-filter']");
+    const rows = document.querySelectorAll("#patientTable tbody tr");
+    const includesCaseInsensitive = (str, searchString) => new RegExp(searchString, 'i').test(str);
+    rows.forEach(row => {
+        console.log(row.cells[0].textContent);
+        console.log(includesCaseInsensitive(row.cells[0].textContent, firstNameFilter.value));
+        if(includesCaseInsensitive(row.cells[0].textContent, firstNameFilter.value) && includesCaseInsensitive(row.cells[1].textContent, lastNameFilter.value)){
+            row.classList.remove("is-hidden");
+        }else{
+            row.classList.add("is-hidden");
+        }
+    });
+}
+
+
+{% endblock %}

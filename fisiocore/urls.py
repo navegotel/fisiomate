@@ -58,6 +58,7 @@ urlpatterns = [
     path('calendar/addsession', views.add_session, name='add_session'),
     path('calendar/editsession/<int:session_id>', views.edit_session, name='edit_session'),
     path('calendar/deletesession/<int:session_id>', views.delete_session, name='delete_session'),
+    path('calendar/selectpatient', views.select_patient, name='select_patient'),
     path('tools/import', views.import_file, name="import"),
     path('tools/export', views.export_file, name="export"),
     path('login', LoginView.as_view(template_name = "fisiocore/login.html"), name='login'),

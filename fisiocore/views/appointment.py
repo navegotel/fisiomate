@@ -53,11 +53,14 @@ def add_session(request):
         form = SessionForm(initial=initial_data)
         if patient_id is not None:
             form.fields['treatment_plan'].queryset = TreatmentPlan.objects.filter(patient = patient_id)
+            form.fields['patient'].disabled = True
         rendered_form = form.render('fisiocore/appointment/appointment_form.html') 
         context['form'] = rendered_form
         context['date'] = datetime.date.fromisoformat(request.GET.get('date'))
     if request.method == 'POST':
         form = SessionForm(request.POST)
+        patient = Patient.objects.get(pk=request.POST.get('patient'))
+        patient.in_treatment = True
         if form.is_valid():
             form.save()
             return redirect(reverse('fisiocore:calendar_day', args=[form.cleaned_data['date'].year, form.cleaned_data['date'].month, form.cleaned_data['date'].day]))
@@ -67,6 +70,20 @@ def add_session(request):
             context['date'] = form.cleaned_data['date']
     return render(request, 'add.html', context)
 
+
+def select_patient(request):
+    patients = Patient.objects.filter()
+    try:
+        date = datetime.date.fromisoformat(request.GET.get('date'))
+    except TypeError:
+        date = datetime.date.today()
+    context = {
+        'title': _("Select patient for appointment"),
+        'main_menu_items': MAIN_MENU_ITEMS,
+        'patients': patients,
+        'date': date.isoformat(),
+    }
+    return render(request, "fisiocore/appointment/select_patient.html", context)
 
 @login_required
 def edit_session(request, session_id):
