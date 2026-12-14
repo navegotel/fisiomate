@@ -30,7 +30,7 @@
                 </div>
                 {% if not form.patient.value %}
                 <div class="control">
-                    <a class="button is-primary" href="{% url 'fisiocore:select_patient' %}">Choose</a>
+                    <a class="button is-primary" href="{% url 'fisiocore:select_patient' %}?date={{ form.date.value.isoformat }}">Choose</a>
                 </div>
                 {% endif %}
             </div>

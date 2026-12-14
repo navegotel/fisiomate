@@ -40,8 +40,12 @@ def add_session(request):
         'main_menu_items': MAIN_MENU_ITEMS,
     }
     if request.method == "GET":
+        try:
+            date = datetime.date.fromisoformat(request.GET.get('date'))
+        except TypeError:
+            date = datetime.date.today()
         initial_data = {
-            'date': request.GET.get('date'),
+            'date': date,
             'patient': patient_id,
             'treatment_plan': treatmentplan_id,
             'user': request.user.id,
@@ -56,7 +60,6 @@ def add_session(request):
             form.fields['patient'].disabled = True
         rendered_form = form.render('fisiocore/appointment/appointment_form.html') 
         context['form'] = rendered_form
-        context['date'] = datetime.date.fromisoformat(request.GET.get('date'))
     if request.method == 'POST':
         form = SessionForm(request.POST)
         patient = Patient.objects.get(pk=request.POST.get('patient'))
