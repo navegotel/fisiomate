@@ -24,7 +24,8 @@ tools = [
 
 
 MAIN_MENU_ITEMS = [
-    (False, _("Patients"), "fisiocore:patients", "fa-home"),
+    (False, _("Dashboard"), "fisiocore:dashboard", "fa-home"),
+    (False, _("Patients"), "fisiocore:patients", "fa-user"),
     (False, _("Calendar"), "fisiocore:calendar", "fa-calendar"),
     (True, _("Tools"), tools, "fa-gear"),
 ]

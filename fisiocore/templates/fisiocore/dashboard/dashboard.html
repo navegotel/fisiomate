@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+{% load markdownify %}
+
+{% block main %}
+<div class="columns">
+    <div class="column">
+        <div class="panel is-primary">
+            <p class="panel-heading">Appointments</p>
+            <p class="panel-tabs">
+                <a href="{% url 'fisiocore:dashboard' %}?appointmentscope=day" {% if appointmentscope == 'day' %}class="is-active"{% endif %}>Today</a>
+                <a href="{% url 'fisiocore:dashboard' %}?appointmentscope=week" {% if appointmentscope == 'week' %}class="is-active"{% endif %}>This week</a>
+                <a href="{% url 'fisiocore:dashboard' %}?appointmentscope=month" {% if appointmentscope == 'month' %}class="is-active"{% endif %}>This month</a>
+            </p>
+            {% for session in sessions %}
+            <a class="panel-block" href="{% url 'fisiocore:edit_session' session.id%}">
+                <span class="panel-icon">
+                {% if session.completed == 0 %}
+                    <i class="fas fa-user" aria-hidden="true"></i>
+                {% elif session.completed == 1 %}
+                    <i class="fas fa-user-check"></i>
+                {% elif session.completed == 2 %}
+                    <i class="fas fa-user-slash"></i>
+                {% elif session.completed == 3 %}
+                    <i class="fas fa-user-lock"></i>
+                {% endif %}
+                </span>
+                <strong>{{session.date.day}}: {{session.start}} - {{session.end}}</strong>: {{session.patient}}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="column">
+        <div class="panel is-primary">
+            <p class="panel-heading">ToDo</p>
+            <p class="panel-tabs">
+                <a class="is-active">Today</a>
+                <a>This week</a>
+                <a>This month</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

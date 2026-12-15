@@ -1,4 +1,5 @@
 
+import datetime
 from django.db.models import Count
 from django.db.models.functions import TruncMonth, TruncYear
 from django.shortcuts import render
@@ -7,7 +8,33 @@ from django.utils.translation import gettext as _
 from ..models import Patient, Session
 from ..menu import MAIN_MENU_ITEMS
 
-
+@login_required
+def dashboard(request):
+    today = datetime.date.today()
+    try:
+        appointmentscope = request.GET['appointmentscope']
+    except KeyError:
+        appointmentscope = 'day'
+    if appointmentscope == 'day':
+        sessions = Session.objects.filter(date=today)
+    elif appointmentscope == 'week':
+        weekstart = datetime.date.today()
+        weekstart -= datetime.timedelta(days=weekstart.weekday())
+        weekend = weekstart + datetime.timedelta(days=7)
+        sessions = Session.objects.filter(
+            date__gte=weekstart,
+            date__lt=weekend
+        )
+    elif appointmentscope == 'month':
+        sessions = Session.objects.filter(date__month=today.month, date__year=today.year)
+        
+    context = {
+        'title': _("Dashboard"),
+        'main_menu_items': MAIN_MENU_ITEMS,
+        'sessions': sessions,
+        'appointmentscope': appointmentscope
+    }
+    return render(request, 'fisiocore/dashboard/dashboard.html', context)
 @login_required
 def stats(request):
     p = {}

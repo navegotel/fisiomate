@@ -5,7 +5,8 @@ from . import views
 app_name = 'fisiocore'
 
 urlpatterns = [
-    path('', views.patients, name='patients'),
+    path('', views.dashboard, name='dashboard'),
+    path('patients', views.patients, name='patients'),
     path('patient/add', views.add_patient, name='add_patient'),
     path('patient/view/<int:patient_id>', views.view_patient, name='view_patient'),
     path('patient/edit/<int:patient_id>', views.edit_patient, name='edit_patient'),

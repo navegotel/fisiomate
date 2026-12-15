@@ -7,5 +7,5 @@ from .appointment import view_sessions, add_session, edit_session, delete_sessio
 from .treatment_plan import view_treatmentplans, add_treatmentplan
 from .consent_document import view_consent_documents, view_consent_document, edit_consent_document, delete_consent_document, print_consent_document, add_consent_document, add_consent, view_consents, edit_consent
 from .agenda import view_calendar, view_calendar_day
-from .dashboard import userprofile, stats
+from .dashboard import userprofile, stats, dashboard
 from .misc import protected_download
