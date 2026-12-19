@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.contrib.auth.models import User
-from .models import Patient, UserProfile, TreatmentPlan, Session, Examination, MedicalImage, ClinicalDocument, InformedConsentDocument, InformedConsent, ExplorationTemplate
+from .models import Patient, UserProfile, TreatmentPlan, Session, Examination, MedicalImage, ClinicalDocument, InformedConsentDocument, InformedConsent, ExplorationTemplate, ToDo
 
 class PatientAdmin(admin.ModelAdmin):
     pass
@@ -61,6 +61,10 @@ class InformedConsentAdmin(admin.ModelAdmin):
 
 class ExplorationTemplateAdmin(admin.ModelAdmin):
     pass
+    
+
+class ToDoAdmin(admin.ModelAdmin):
+    pass
 
 admin.site.unregister(User)
 admin.site.register(User, UserAdmin)
@@ -71,3 +75,4 @@ admin.site.register(Examination, AnamnesisAdmin)
 admin.site.register(InformedConsentDocument, InformedConsentDocumentAdmin)
 admin.site.register(InformedConsent, InformedConsentAdmin)
 admin.site.register(ExplorationTemplate, ExplorationTemplateAdmin)
+admin.site.register(ToDo, ToDoAdmin)

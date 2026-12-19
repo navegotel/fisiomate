@@ -6,6 +6,7 @@ app_name = 'fisiocore'
 
 urlpatterns = [
     path('', views.dashboard, name='dashboard'),
+    path('dashboard/toggle_todo', views.toggle_todo, name='toggle_todo'),
     path('patients', views.patients, name='patients'),
     path('patient/add', views.add_patient, name='add_patient'),
     path('patient/view/<int:patient_id>', views.view_patient, name='view_patient'),
@@ -44,7 +45,7 @@ urlpatterns = [
     path('consents/view/<int:consent_id>', views.view_consent_document, name='view_consent_document'),
     path('consents/edit/<int:consent_id>', views.edit_consent_document, name='edit_consent_document'),
     path('consents/delete/<int:consent_id>', views.delete_consent_document, name='delete_consent_document'),
-    path('consents/print/<int:patient_id>/<int:document_id>', views.print_consent_document, name='print_consent_document'),
+    path('consents/print/<int:patient_id>/<int:consent_id>', views.print_consent_document, name='print_consent_document'),
     path('consents/add', views.add_consent_document, name='add_consent_document'),
     path('templates/exploration/list', views.list_exploration_templates, name="list_exploration_templates"),
     path('templates/exploration/view/<int:tmpl_id>', views.view_exploration_template, name="view_exploration_template"),
@@ -60,6 +61,10 @@ urlpatterns = [
     path('calendar/editsession/<int:session_id>', views.edit_session, name='edit_session'),
     path('calendar/deletesession/<int:session_id>', views.delete_session, name='delete_session'),
     path('calendar/selectpatient', views.select_patient, name='select_patient'),
+    path('todo', views.view_todos, name='view_todos'),
+    path('todo/<int:year>/<int:month>', views.view_todos, name='view_todos'),
+    path('todo/add', views.add_todo, name='add_todo'),
+    path('todo/edit/<int:todo_id>', views.add_todo, name='edit_todo'),
     path('tools/import', views.import_file, name="import"),
     path('tools/export', views.export_file, name="export"),
     path('login', LoginView.as_view(template_name = "fisiocore/login.html"), name='login'),

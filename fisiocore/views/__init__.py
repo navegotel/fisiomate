@@ -8,4 +8,5 @@ from .treatment_plan import view_treatmentplans, add_treatmentplan
 from .consent_document import view_consent_documents, view_consent_document, edit_consent_document, delete_consent_document, print_consent_document, add_consent_document, add_consent, view_consents, edit_consent
 from .agenda import view_calendar, view_calendar_day
 from .dashboard import userprofile, stats, dashboard
+from .todo import add_todo, edit_todo, view_todos, toggle_todo
 from .misc import protected_download

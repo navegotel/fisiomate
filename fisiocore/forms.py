@@ -2,7 +2,7 @@ from django.forms import Form, ModelForm, CharField, FileField
 from django.forms.widgets import DateInput, TimeInput, NumberInput
 from django.contrib.auth.models import User
 from django.utils.translation import gettext as _
-from .models import Patient, Examination, MedicalImage, ClinicalDocument, Session, InformedConsentDocument, InformedConsent, ExplorationTemplate, TreatmentPlan
+from .models import Patient, Examination, MedicalImage, ClinicalDocument, Session, InformedConsentDocument, InformedConsent, ExplorationTemplate, TreatmentPlan, ToDo
 
 
 class PatientForm(ModelForm):
@@ -88,6 +88,21 @@ class SessionForm(ModelForm):
         self.fields['remarks'].widget.attrs.update({'class':'textarea'})
         self.fields['start'].widget.attrs.update({'class': 'input'})
         self.fields['end'].widget.attrs.update({'class': 'input'})
+
+
+class ToDoForm(ModelForm):
+    class Meta:
+        model = ToDo
+        fields = [
+            'user',
+            'due_date',
+            'title',
+            'done',
+        ]
+        
+    widgets = {
+        'due_date': TimeInput(attrs={'type': 'time', 'class': 'input'}),
+    }
 
 
 class ClinicalDocumentForm(ModelForm):

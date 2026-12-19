@@ -39,7 +39,38 @@
                 <a>This week</a>
                 <a>This month</a>
             </p>
+            </div>
+            {% for todo in todos %}
+            <label class="panel-block">
+                <input type="checkbox" onchange="toggle_todo(this)" name="done_{{todo.id}}" {%if todo.done %}checked{% endif %}>
+                <strong>{{todo.due_date.day}}</strong>: {{todo.title}}
+            </label>
+            {% endfor %}
+            <div class="panel-block">
+                <a class="button is-link is-outlined is-fullwidth" href="{% url 'fisiocore:add_todo' %}">
+                    {% translate 'Add new ToDo' %}
+                </a>
+            </div>
         </div>
     </div>
 </div>
+{% endblock %}
+
+{% block js %}
+{{ block.super }}
+
+function toggle_todo(e){
+    let data = new FormData();
+    csrfinput = document.getElementsByName('csrfmiddlewaretoken')[0];
+    data.append('csrfmiddlewaretoken', csrfinput.value);
+    data.append('todo_name', e.name);
+    data.append('checked', e.checked);
+    fetch("{% url 'fisiocore:toggle_todo' %}", {
+        method: 'POST',
+        body: data,
+        credentials: 'same-origin',
+        
+    });
+};
+
 {% endblock %}

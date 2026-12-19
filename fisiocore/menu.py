@@ -27,5 +27,6 @@ MAIN_MENU_ITEMS = [
     (False, _("Dashboard"), "fisiocore:dashboard", "fa-home"),
     (False, _("Patients"), "fisiocore:patients", "fa-user"),
     (False, _("Calendar"), "fisiocore:calendar", "fa-calendar"),
+    (False, _("ToDo"), "fisiocore:view_todos", "fa-calendar-check"),
     (True, _("Tools"), tools, "fa-gear"),
 ]

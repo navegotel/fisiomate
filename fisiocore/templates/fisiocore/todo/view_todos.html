@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+{% load markdownify %}
+
+{% block main %}
+<div class="columns">
+    <div class="column is-one-quarter ">
+        <div class="panel is-primary">
+            <div class="panel-heading">
+                {% translate 'Months' %}
+            </div>
+            {% for month in months %}
+            <a href="{% url 'fisiocore:view_todos' month.year month.month%}" class="panel-block {% if month.year == selected_year and month.month == selected_month %}is-active{% endif %}">
+                <span class="panel-icon">
+                    <i class="fas fa-list" aria-hidden="true"></i>
+                </span>
+                {{month.year}}, {{month.month}}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="column is-three-quarters ">
+    </div>
+</div>
+
+{% endblock %}

@@ -217,10 +217,18 @@ class ExplorationTemplate(models.Model):
     anamnesis = models.TextField(_("Anamnesis"), blank=True, null=True)
     exploration = models.TextField(_("Exploration"), blank=True, null=True)
 
-
     def __str__(self):
         return self.title
 
 
-
-
+class ToDo(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    creation_date = models.DateField(_("Creation date"), auto_now_add=True)
+    last_update = models.DateField(_("Last update"), auto_now=True)
+    due_date = models.DateField(_("Due date"))
+    title = models.CharField(_("Title"), max_length=50)
+    done = models.BooleanField(_("Done"), default=False)
+    
+    def __str__(self):
+        return "{0}, {1}".format(self.due_date, self.title)
+    
