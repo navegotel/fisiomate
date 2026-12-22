@@ -100,10 +100,13 @@ class ToDoForm(ModelForm):
             'done',
         ]
         
-    widgets = {
-        'due_date': TimeInput(attrs={'type': 'time', 'class': 'input'}),
-    }
-
+        widgets = {
+            'due_date': TimeInput(attrs={'type': 'date', 'class': 'input'}),
+        }
+    
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['title'].widget.attrs.update({'class': 'input'})
 
 class ClinicalDocumentForm(ModelForm):
     class Meta:

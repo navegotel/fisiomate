@@ -73,7 +73,7 @@ def delete_medical_image(request, image_id):
         'main_menu_items': MAIN_MENU_ITEMS,
         'image': image,
         'are_you_sure_msg': "Are you sure you want to delete this image from patient {0} {1}".format(image.patient.first_name, image.patient.last_name),
-        'cancel_url': reverse('fisiocore:view_medical_image', args=[image_id])
+        'cancelurl': reverse('fisiocore:view_medical_image', args=[image_id])
     }
     return render(request, 'delete.html', context)
 

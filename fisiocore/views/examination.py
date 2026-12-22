@@ -200,7 +200,7 @@ def delete_exploration_template(request, tmpl_id):
     context = {
         'title': _('delete exploration template'),
         'are_you_sure_msg': _('Are you sure you want to delete the exploration template "{0}"?').format(exploration_template.title),
-        'cancel_url': reverse('fisiocore:view_exploration_template', args=[tmpl_id])
+        'cancelurl': reverse('fisiocore:view_exploration_template', args=[tmpl_id])
     }
     return render(request, 'delete.html', context)
 

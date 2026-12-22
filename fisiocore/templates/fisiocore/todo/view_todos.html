@@ -21,6 +21,32 @@
         </div>
     </div>
     <div class="column is-three-quarters ">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>{% translate "Due Date" %}</th>
+                    <th>{% translate "User" %}</th>
+                    <th>{% translate "To do" %}</th>
+                    <th>{% translate "Done" %}</th>
+                </tr>
+            </thead>
+            {%for todo in todos %}
+            <tr>
+                <td>{{todo.due_date}}</td>
+                <td>{{todo.user}}</td>
+                <td>{{todo.title}}</td>
+                <td class="has-text-centered">
+                    <span class="icon">
+                        {% if todo.done %}
+                            <i class="fas fa-check-square"></i>
+                        {% else %}
+                            <i class="fas fa-square"></i>
+                        {% endif %}
+                    </span>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
     </div>
 </div>
 

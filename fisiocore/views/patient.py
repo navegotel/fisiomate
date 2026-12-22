@@ -11,7 +11,8 @@ from ..menu import MAIN_MENU_ITEMS
 
 @login_required
 def patients(request):
-    patients = Patient.objects.filter(user=request.user)
+    #patients = Patient.objects.filter(user=request.user)
+    patients = Patient.objects.filter()
     context = {
         'title': _("Patients"),
         'main_menu_items': MAIN_MENU_ITEMS,
@@ -20,7 +21,7 @@ def patients(request):
     return render(request, 'fisiocore/patient/patients.html', context)
 
 
-# @login_required
+@login_required
 def view_patient(request, patient_id):
     try:
         patient = Patient.objects.get(pk=patient_id)
