@@ -39,7 +39,6 @@
                 <a>This week</a>
                 <a>This month</a>
             </p>
-            </div>
             {% for todo in todos %}
             <label class="panel-block">
                 <input type="checkbox" onchange="toggle_todo(this)" name="done_{{todo.id}}" {%if todo.done %}checked{% endif %}>
