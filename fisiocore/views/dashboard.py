@@ -40,12 +40,15 @@ def dashboard(request):
         todos = ToDo.objects.filter(Q(due_date__lt=today, done=False)|Q(due_date__gte=today))
     elif todoscope == 'week':
         todos = ToDo.objects.filter(Q(due_date__gte=weekstart, due_date__lt=weekend)|Q(due_date__lt=today, done=False))
+    elif todoscope == 'month':
+        todos = ToDo.objects.filter(Q(due_date__month=today.month, due_date__year=today.year)| Q(due_date__lt=today, done=False))
         
     context = {
         'title': _("Dashboard"),
         'main_menu_items': MAIN_MENU_ITEMS,
         'sessions': sessions,
         'appointmentscope': appointmentscope,
+        'todoscope': todoscope,
         'todos': todos
     }
     return render(request, 'fisiocore/dashboard/dashboard.html', context)

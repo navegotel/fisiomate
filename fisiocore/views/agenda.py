@@ -75,7 +75,7 @@ def view_calendar(request, year=None, month=None):
     else:
         nextnext_month = month - 10
         nextnext_year = year + 1
-    sessions = Session.objects.filter(user=request.user, date__year=year, date__month=month)
+    sessions = Session.objects.filter(date__year=year, date__month=month)
     title = _(MONTH_NAMES[month]) + ' ' + str(year)
     if patient is not None:
         title = "{0} (Patient: {1})".format(title, patient)

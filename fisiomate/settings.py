@@ -27,6 +27,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'markdownify',
     'fisiocore',
+    'fisiocash',
     'fisiohelp',
 ]
 

@@ -9,9 +9,9 @@
         <div class="panel is-primary">
             <p class="panel-heading">Appointments</p>
             <p class="panel-tabs">
-                <a href="{% url 'fisiocore:dashboard' %}?appointmentscope=day" {% if appointmentscope == 'day' %}class="is-active"{% endif %}>Today</a>
-                <a href="{% url 'fisiocore:dashboard' %}?appointmentscope=week" {% if appointmentscope == 'week' %}class="is-active"{% endif %}>This week</a>
-                <a href="{% url 'fisiocore:dashboard' %}?appointmentscope=month" {% if appointmentscope == 'month' %}class="is-active"{% endif %}>This month</a>
+                <a href="{% url 'fisiocore:dashboard' %}?appointmentscope=day&todoscope={{todoscope}}" {% if appointmentscope == 'day' %}class="is-active"{% endif %}>Today</a>
+                <a href="{% url 'fisiocore:dashboard' %}?appointmentscope=week&todoscope={{todoscope}}" {% if appointmentscope == 'week' %}class="is-active"{% endif %}>This week</a>
+                <a href="{% url 'fisiocore:dashboard' %}?appointmentscope=month&todoscope={{todoscope}}" {% if appointmentscope == 'month' %}class="is-active"{% endif %}>This month</a>
             </p>
             {% for session in sessions %}
             <a class="panel-block" href="{% url 'fisiocore:edit_session' session.id%}">
@@ -35,14 +35,14 @@
         <div class="panel is-primary">
             <p class="panel-heading">ToDo</p>
             <p class="panel-tabs">
-                <a class="is-active">Today</a>
-                <a>This week</a>
-                <a>This month</a>
+                <a href="{% url 'fisiocore:dashboard' %}?appointmentscope={{appointmentscope}}&todoscope=day">Today</a>
+                <a href="{% url 'fisiocore:dashboard' %}?appointmentscope={{appointmentscope}}&todoscope=week">This week</a>
+                <a href="{% url 'fisiocore:dashboard' %}?appointmentscope={{appointmentscope}}&todoscope=month">This month</a>
             </p>
             {% for todo in todos %}
             <label class="panel-block">
                 <input type="checkbox" onchange="toggle_todo(this)" name="done_{{todo.id}}" {%if todo.done %}checked{% endif %}>
-                <strong>{{todo.due_date.day}}</strong>: {{todo.title}}
+                <strong>{{todo.due_date}}</strong>: {{todo.title}}
             </label>
             {% endfor %}
             <div class="panel-block">
