@@ -70,8 +70,8 @@ def edit_patient(request, patient_id):
         patient = Patient.objects.get(pk=patient_id)
     except Patient.DoesNotExist:
         raise Http404(_("There is no patient with Id {0}").format(patient_id))
-    if patient.user != request.user:
-        raise Http403(_("You are not allowed to see the data of this user"))
+    # if patient.user != request.user:
+    #    raise Http403(_("You are not allowed to see the data of this user"))
     form = PatientForm(instance=patient)
     rendered_form = form.render('fisiocore/patient/patient_form.html')
     context = {
