@@ -123,7 +123,8 @@ def view_calendar_day(request, year, month, day):
             return "{0} - {1}".format(self.start, self.end)
 
     date = datetime.date(year, month, day)
-    sessions = Session.objects.filter(user=request.user, date=date)
+    sessions = Session.objects.filter(date=date)
+    #sessions = Session.objects.filter(user=request.user, date=date)
     slots = []
     for i in range(0, len(sessions)):
         slots.append(sessions[i])
